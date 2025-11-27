@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="generator" content="HTML Tidy for HTML5 for Linux version 5.6.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAgro - Sistema Profissional de Monitoramento de Pragas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663150023791/wggrJlbZNnsSNoUp.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.6);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+            border-radius: 2px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .benefit-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .benefit-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: #16a34a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .download-button {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+        }
+        
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.6);
+        }
+        
+        /* Tons verdes para elementos do dashboard */
+        .green-bg-100 { background-color: #dcfce7; }
+        .green-bg-500 { background-color: #22c55e; }
+        .green-text-600 { color: #16a34a; }
+        .green-text-700 { color: #15803d; }
+        .green-border { border-color: #22c55e; }
+        
+        /* Gradientes verdes para cards */
+        .green-gradient-light {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        
+        .green-gradient-medium {
+            background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%);
+        }
+        
+        /* Títulos dos tópicos em verde */
+        .green-title {
+            color: #16a34a !important;
+        }
+        
+        .green-title-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-3">
+          <img src="Logo_UNISENAI.jpg" alt="Logo UniSENAI MT" class="h-10 w-auto">
+          <span class="text-xl font-bold text-gray-800">IAgro</span>
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#apresentacao" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Apresentação</a> <a href="#objetivos" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Objetivos</a> <a href="#funcionalidades" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Funcionalidades</a> <a href="#beneficios" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Benefícios</a> <a href="#acesso" class="text-gray-700 hover:text-green-600 transition-colors font-medium">Acesso</a>
+        </div><a href="#acesso" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-colors font-semibold">Acessar Sistema</a>
+      </div>
+    </div>
+  </nav><!-- Hero Section -->
+  <section class="hero-gradient pt-24 pb-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center text-white fade-in">
+        <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold mb-6">
+          Ferramenta Gratuita para Produtores
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">IAgro</h1>
+        <p class="text-xl md:text-2xl mb-8 text-white/90 leading-relaxed max-w-4xl mx-auto">Sistema completo e profissional para monitoramento integrado de pragas na cultura da soja. Tome decisões baseadas em dados e maximize sua produtividade.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#acesso" class="cta-button text-white px-8 py-4 rounded-full font-bold text-lg inline-block">Acessar o Sistema</a> <a href="#apresentacao" class="bg-white text-green-800 px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-gray-100 transition-colors">Saiba Mais</a>
+        </div>
+      </div>
+    </div>
+  </section><!-- Apresentação -->
+  <section id="apresentacao" class="py-20 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="section-title text-4xl md:text-5xl font-bold green-title-gradient mb-6">Apresentação</h2>
+      </div>
+      <div class="prose prose-lg max-w-none">
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">O <strong>IAgro</strong> é uma ferramenta gratuita desenvolvida para auxiliar produtores rurais, agrônomos e técnicos agrícolas no monitoramento de pragas na cultura da soja juntamente com a IA generativa.</p>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">O sistema permite a coleta sistemática de dados em campo, análise dos níveis de infestação e geração de relatórios que fundamentam a tomada de decisão para aplicação de controle de pragas.</p>
+        <p class="text-lg text-gray-700 leading-relaxed">Desenvolvido com base nas melhores práticas agronômicas e em conformidade com os princípios do <strong>Manejo Integrado de Pragas (MIP)</strong>, o sistema contribui para uma agricultura mais sustentável e econômica.</p>
+      </div>
+    </div>
+  </section><!-- Objetivos -->
+  <section id="objetivos" class="py-20 px-4 green-gradient-light">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title text-4xl md:text-5xl font-bold green-title-gradient mb-6">Objetivos</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Transformando o manejo de pragas através da tecnologia e dados precisos</p>
+      </div><!-- Objetivo Geral -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12">
+        <div class="mb-6">
+          <h3 class="text-3xl font-bold green-title mb-4">Objetivo Geral</h3>
+          <p class="text-lg text-gray-700 leading-relaxed">Ferramenta digital, gratuita e impulsionada por Inteligência Artificial generativa, voltada para o monitoramento sistemático de pragas e inimigos naturais na cultura da soja. A solução utiliza algoritmos avançados para interpretar os dados, gerar análises preditivas e recomendações personalizadas em tempo real. Com isso, produtores e técnicos podem tomar decisões assertivas e cientificamente embasadas sobre o momento ideal para intervenção no controle de pragas, promovendo uma agricultura mais sustentável, econômica e altamente produtiva.</p>
+        </div>
+      </div><!-- Objetivos Específicos -->
+      <div>
+        <h3 class="text-3xl font-bold green-title mb-8 text-center">Objetivos Específicos</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Objetivo 1 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Facilitar a Coleta de Dados</h4>
+            <p class="text-gray-600 leading-relaxed">Simplificar e agilizar o processo de coleta de dados em campo através de interface intuitiva e sistema de amostragem por pontos georreferenciados.</p>
+          </div><!-- Objetivo 2 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Identificação Precisa</h4>
+            <p class="text-gray-600 leading-relaxed">Auxiliar na identificação correta das principais pragas da soja e seus estágios de desenvolvimento, com informações técnicas detalhadas e níveis de controle.</p>
+          </div><!-- Objetivo 3 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Análise em Tempo Real</h4>
+            <p class="text-gray-600 leading-relaxed">Calcular automaticamente médias de infestação e comparar com níveis de controle estabelecidos para tomada de decisão.</p>
+          </div><!-- Objetivo 4 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Geolocalização Integrada</h4>
+            <p class="text-gray-600 leading-relaxed">Registrar a localização geográfica de cada ponto de amostragem, permitindo mapeamento espacial das infestações e histórico por talhão.</p>
+          </div><!-- Objetivo 5 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Relatórios Consolidados</h4>
+            <p class="text-gray-600 leading-relaxed">Gerar relatórios técnicos completos e exportáveis com IA generativa, facilitando o registro histórico, análise de tendências e comunicação com consultores.</p>
+          </div><!-- Objetivo 6 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Sustentabilidade</h4>
+            <p class="text-gray-600 leading-relaxed">Promover o uso racional de defensivos agrícolas através do monitoramento criterioso, contribuindo para uma agricultura mais sustentável.</p>
+          </div><!-- Objetivo 9 -->
+          <div class="feature-card bg-white rounded-xl shadow-lg p-6 card-hover">
+            <div class="feature-icon w-14 h-14 green-bg-100 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-7 h-7 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-800 mb-3">Democratização do Conhecimento</h4>
+            <p class="text-gray-600 leading-relaxed">Tornar acessível a todos os produtores, independentemente do tamanho da propriedade, ferramentas profissionais de monitoramento de pragas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- Funcionalidades -->
+  <section id="funcionalidades" class="py-20 px-4 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title text-4xl md:text-5xl font-bold green-title-gradient mb-6">Funcionalidades</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Recursos completos para um monitoramento eficiente e profissional</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Funcionalidade 1 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Cadastro de Propriedades</h3>
+          <p class="text-gray-600 leading-relaxed">Organize suas propriedades e talhões com informações detalhadas sobre localização, área e histórico de cultivo.</p>
+        </div><!-- Funcionalidade 2 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Pontos Georreferenciados</h3>
+          <p class="text-gray-600 leading-relaxed">Registre automaticamente a localização GPS de cada ponto de amostragem para mapeamento preciso das infestações.</p>
+        </div><!-- Funcionalidade 3 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Identificação de Pragas</h3>
+          <p class="text-gray-600 leading-relaxed">Base de dados completa da Embrapa com as principais pragas da soja, incluindo fotos, descrições e níveis de controle.</p>
+        </div><!-- Funcionalidade 4 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Análise Estatística</h3>
+          <p class="text-gray-600 leading-relaxed">Cálculos automáticos de médias, desvios e comparação com níveis de controle para tomada de decisão assertiva.</p>
+        </div><!-- Funcionalidade 5 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Relatórios Detalhados</h3>
+          <p class="text-gray-600 leading-relaxed">Gere relatórios completos em PDF e recomendações técnicas para cada monitoramento com a IA generativa.</p>
+        </div><!-- Funcionalidade 6 -->
+        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 green-border">
+          <div class="w-12 h-12 green-bg-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Histórico Temporal</h3>
+          <p class="text-gray-600 leading-relaxed">Acompanhe a evolução das infestações ao longo do tempo e identifique padrões sazonais e tendências.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="beneficios" class="py-20 px-4 green-gradient-light">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title text-4xl md:text-5xl font-bold green-title-gradient mb-6">Benefícios</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Vantagens reais para sua produção e rentabilidade</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+          <div class="w-16 h-16 green-bg-100 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Redução de Custos</h3>
+          <p class="text-gray-600 leading-relaxed">Aplique defensivos apenas quando necessário, reduzindo custos operacionais em até 30%.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+          <div class="w-16 h-16 green-bg-100 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Aumento de Produtividade</h3>
+          <p class="text-gray-600 leading-relaxed">Proteja sua lavoura no momento certo e maximize o potencial produtivo da sua cultura de soja.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+          <div class="w-16 h-16 green-bg-100 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 green-text-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Acesso Gratuito</h3>
+          <p class="text-gray-600 leading-relaxed">Ferramenta 100% gratuita disponível para todos os produtores, sem custos de licença ou mensalidade.</p>
+        </div>
+      </div>
+    </div>
+  </section><!-- Acesso e Download -->
+  <section id="acesso" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="section-title text-4xl md:text-5xl font-bold green-title-gradient mb-6">Acesso ao Sistema</h2>
+        <p class="text-xl text-gray-600">Acesse a caderneta digital e baixe o manual de uso</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Acesso ao Sistema -->
+        <div class="green-gradient-medium rounded-2xl shadow-xl p-8 text-center">
+          <div class="w-20 h-20 green-bg-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Acessar IAgro</h3>
+          <p class="text-gray-600 mb-6">Clique no botão abaixo para acessar o sistema completo do IAgro</p><a href="https://iagrooficial.github.io/IAgro/" target="_blank" class="cta-button text-white px-8 py-4 rounded-full font-bold text-lg inline-block">Abrir Sistema</a>
+        </div><!-- Download Manual -->
+        <div class="green-gradient-medium rounded-2xl shadow-xl p-8 text-center">
+          <div class="w-20 h-20 green-bg-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">Manual de Uso</h3>
+          <p class="text-gray-600 mb-6">Baixe o manual completo com instruções detalhadas sobre como utilizar a caderneta</p><a href="manual.pdf" download class="download-button text-white px-8 py-4 rounded-full font-bold text-lg inline-block">
+  Baixar Manual (PDF)
+</a>
+
+        </div>
+      </div><!-- Informações Adicionais -->
+      <div class="mt-12 bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-8">
+        <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">Informações Importantes</h4>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+          <div>
+            <div class="text-3xl mb-2">
+              ✓
+            </div>
+            <p class="text-gray-700 font-semibold">Ferramenta 100% Gratuita</p>
+          </div>
+          <div>
+            <div class="text-3xl mb-2">
+              ✓
+            </div>
+            <p class="text-gray-700 font-semibold">Manual Completo Disponível</p>
+          </div>
+           <div>
+            <div class="text-3xl mb-2">
+              ✓
+            </div>
+            <p class="text-gray-700 font-semibold">Dados Confiáveis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Grid principal -->
+    <div class="grid md:grid-cols-4 gap-12 mb-10 text-center md:text-left">
+      
+      <!-- Coluna 1: IAgro -->
+      <div>
+        <h5 class="text-xl font-bold mb-3">IAgro</h5>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Ferramenta gratuita para o manejo integrado de pragas na cultura da soja, desenvolvida pelo curso Tecnólogo em Agrocomputação – turma 2023/1 do UniSENAI.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Sistema -->
+      <div>
+        <h5 class="text-xl font-bold mb-3">Sistema</h5>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a></li>
+          <li><a href="#beneficios" class="hover:text-white transition-colors">Benefícios</a></li>
+          <li><a href="#acesso" class="hover:text-white transition-colors">Acessar Sistema</a></li>
+          <li><a href="#acesso" class="hover:text-white transition-colors">Manual de Uso</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Recursos -->
+      <div>
+        <h5 class="text-xl font-bold mb-3">Recursos</h5>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#apresentacao" class="hover:text-white transition-colors">Apresentação</a></li>
+          <li><a href="#objetivos" class="hover:text-white transition-colors">Objetivos</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 4: Desenvolvedores -->
+      <div>
+        <h5 class="text-xl font-bold mb-4 text-center md:text-left">Desenvolvedores</h5>
+        <ul class="grid grid-cols-5 gap-x-2 gap-y-2 justify-items-center items-start">
+          
+          <!-- Dev 1 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="anna.jpeg" alt="Anna Júlia Rodrigues" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Anna Júlia Rodrigues
+            </p>
+          </li>
+
+          <!-- Dev 2 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="kaio.jpeg" alt="Kaio Pereira de Barros" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Kaio Pereira de Barros
+            </p>
+          </li>
+
+          <!-- Dev 3 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="lailton.jpeg" alt="Lailton Aparecido de Freitas" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Lailton Aparecido de Freitas
+            </p>
+          </li>
+
+          <!-- Dev 4 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="ygor.jpeg" alt="Ygor Gabriel Carvalho Campos" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Ygor Gabriel Carvalho Campos
+            </p>
+          </li>
+
+          <!-- Dev 5 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="guilherme.jpeg" alt="Guilherme Ferreira Magalhães" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Guilherme Ferreira Magalhães
+            </p>
+          </li>
+
+          <!-- Dev 6 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="edrian.jpeg" alt="Edrian Lucas da Silva Villas Boas" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Edrian Lucas da Silva Villas Boas
+            </p>
+          </li>
+
+          <!-- Dev 7 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="nicolas.jpeg" alt="Nicolas Eduardo Rea" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Nicolas Eduardo Rea
+            </p>
+          </li>
+
+          <!-- Dev 8 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="vinicius.jpeg" alt="Vinicius Rodrigues Ramos" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Vinicius Rodrigues Ramos
+            </p>
+          </li>
+
+          <!-- Dev 9 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="vitor.jpeg" alt="Vittor Eduardo Barbosa Dominici" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              Vittor Eduardo Barbosa Dominici
+            </p>
+          </li>
+
+          <!-- Dev 10 -->
+          <li class="group text-center w-[80px]">
+            <div class="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-white/10 hover:ring-green-500 transition duration-300">
+              <img src="joao.jpeg" alt="João Paulo Saraqui Paneguine Monteiro" class="w-full h-full object-cover">
+            </div>
+            <p class="mt-1 text-gray-300 text-[11px] leading-tight min-h-[1.6rem] opacity-0 group-hover:opacity-100 transition duration-300">
+              João Paulo Saraqui Paneguine Monteiro
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Rodapé inferior centralizado -->
+    <div class="border-t border-gray-800 pt-8 flex flex-col items-center justify-center text-gray-400 text-sm">
+      <p class="text-center">© 2025 IAgro. Todos os direitos reservados.</p>
+      <img src="Logo_UNISENAI.jpg" alt="Logo UniSENAI MT" class="h-12 w-auto mt-4">
+    </div>
+  </div>
+</footer>
+  <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        // Download manual function
+        function downloadManual() {
+            alert('O manual de uso estará disponível em breve para download. Por favor, aguarde a disponibilização do arquivo.');
+        }
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.card-hover, .feature-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+  </script>
+</body>
+</html>
